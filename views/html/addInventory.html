@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Item</title>
+  <link rel="stylesheet" href="css/add-new-item.css">
+</head>
+<body style="background:#12151a; margin:0;">
+
+  <div class="add-item-form-wrap">
+    <h1>Add New Item</h1>
+
+    <form id="addItemForm" novalidate action="inventory/add-inventory" method="post">
+      <div class="field">
+        <label for="itemName">Item Name</label>
+        <input name="itemName" type="text" id="itemName" placeholder="e.g. Engine Oil 5W-30 (5L)">
+        <span class="field-error" id="itemNameError"></span>
+      </div>
+
+      <div class="field">
+        <label for="itemCategory">Category</label>
+        <select name="itemCategory" id="itemCategory">
+          <option>Engine Oil</option>
+          <option>Gearbox Oil</option>
+          <option>Brake Fluid</option>
+          <option>Filters</option>
+          <option>Brake Pads</option>
+          <option>Tyres</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="itemSupplier">Supplier</label>
+        <input name="itemSupplier" type="text" id="itemSupplier" placeholder="e.g. Total Uganda">
+      </div>
+
+      <div class="field">
+        <label for="itemCost">Unit Cost (UGX)</label>
+        <input name="itemCost" type="number" id="itemCost" min="0" placeholder="e.g. 45000">
+        <span class="field-error" id="itemCostError"></span>
+      </div>
+
+      <div class="field">
+        <label for="itemQty">Quantity in Stock</label>
+        <input name="itemQty" type="number" id="itemQty" min="0" step="1" placeholder="e.g. 10">
+        <span class="field-error" id="itemQtyError"></span>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-cancel" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-save" id="saveBtn">Save Item</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Optional: include this if you want it to save into the real OAS Bay inventory -->
+  <!-- <script src="js/inventory-data.js"></script> -->
+  <script src="js/add-new-item.js"></script>
+</body>
+</html>

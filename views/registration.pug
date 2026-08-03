@@ -1,0 +1,59 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Sign Up | Oyera Auto Service Bay Ltd (OAS Bay)
+  link(rel='preconnect' href='https://fonts.googleapis.com')
+  link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin='')
+  link(href='https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='css/styles.css')
+header#header.header
+  nav.nav.container
+    a.logo(href='index.html')
+      img.logo-icon-img(src='images/oyera-logo.jpg' alt='Oyera Auto Service Bay Ltd logo')
+      span.logo-text
+        | Oyera 
+        strong Auto Service Bay
+    button#navToggle.nav-toggle(aria-label='Toggle menu' aria-expanded='false')
+      span
+      span
+      span
+    ul#navLinks.nav-links
+      li
+        a(href='index.html#home') Home
+      li
+        a(href='index.html#services') Services
+      li
+        a(href='index.html#pricing') Pricing
+      li#authNavSlot
+main
+  .auth-page
+    .auth-card
+      span.section-tag New Customer
+      h1 Create Account
+      p.auth-sub Book services and track your appointments at OAS Bay.
+      #registerError.auth-error
+      
+      form#registerForm(action='/signup' method='post')
+        label(for='regName')
+          span Full Name
+          input#regName(name='regName' type='text' required='' placeholder='Emma Omara')
+        label(for='regEmail')
+          span Email
+          input#regEmail(name='regEmail' type='email' required='' placeholder='omara@email.com')
+        label(for='regPhone')
+          span Phone
+          input#regPhone(name='regPhone' type='tel' placeholder='0752097750')
+        label(for='regPassword')
+          span Password
+          input#regPassword(name='regPassword' type='password' required='' placeholder='At least 6 characters' minlength='6')
+        label(for='regPasswordConfirm')
+          span Confirm Password
+          input#regPasswordConfirm(name='regPasswordConfirm' type='password' required='' placeholder='Repeat your password' minlength='6')
+        button.btn.btn-primary.btn-full(type='submit') Create Account
+      p.auth-switch
+        | Already have an account? 
+        a(href='login.html') Log in
+script(src='js/main.js')
+script(src='js/auth.js')
+script(src='js/register.js')
