@@ -1,0 +1,99 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  meta(name='description' content='Customer dashboard for Oyera Auto Service Bay Ltd (OAS Bay) — book a service and track your bookings.')
+  title My Dashboard | Oyera Auto Service Bay Ltd (OAS Bay)
+  link(rel='preconnect' href='https://fonts.googleapis.com')
+  link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin='')
+  link(href='https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='css/styles.css')
+header#header.header
+  nav.nav.container
+    a.logo(href='index.html')
+      img.logo-icon-img(src='images/oyera-logo.jpg' alt='Oyera Auto Service Bay Ltd logo')
+      span.logo-text
+        | Oyera 
+        strong Auto Service Bay
+    button#navToggle.nav-toggle(aria-label='Toggle menu' aria-expanded='false')
+      span
+      span
+      span
+    ul#navLinks.nav-links
+      li
+        a(href='index.html#home') Home
+      li
+        a(href='index.html#services') Services
+      li
+        a(href='index.html#pricing') Pricing
+      li#authNavSlot
+main
+  section.dash-hero
+    .container
+      span.section-tag My Dashboard
+      h1#dashGreeting Welcome
+      p Book a service or check the status of your bookings.
+  section.dash-main
+    .container
+      .dash-tabs
+        button.dash-tab.active(data-tab='bookPanel') Book a Service
+        button.dash-tab(data-tab='myBookingsPanel') My Bookings
+      // BOOK A SERVICE PANEL
+      #bookPanel.dash-panel.active
+        .booking-form-card
+          form#bookingForm(novalidate='')
+            label
+              span Vehicle (type, make &amp; model)
+              input#bkVehicle(type='text' required='' placeholder='e.g. Commercial truck / Toyota Hiace')
+              span#bkVehicleError.field-error
+            label
+              span Phone
+              input#bkPhone(type='tel' required='' placeholder='07XX XXX XXX')
+              span#bkPhoneError.field-error
+            label
+              span Service Needed
+              select#bkService(required='')
+                option(value='') Select a service
+                option(value='Engine oil & filter change') Engine oil &amp; filter change
+                option(value='Gearbox oil & filter change') Gearbox oil &amp; filter change
+                option(value='Brake fluid replacement') Brake fluid replacement
+                option(value='Brake pads change') Brake pads change
+                option(value='Greasing / minor repairs') Greasing / minor repairs
+                option(value='Wheel alignment') Wheel alignment
+                option(value='Wheel balancing') Wheel balancing
+                option(value='Other') Other
+              span#bkServiceError.field-error
+            label
+              span Notes
+              textarea#bkMessage(rows='4' placeholder='Describe the issue or preferred appointment time...')
+            button.btn.btn-primary.btn-full(type='submit') Request Booking
+            p#bookingNote.dash-note(style='text-align:center; min-height:1.3em;')
+      // MY BOOKINGS PANEL
+      #myBookingsPanel.dash-panel
+        .bookings-table-wrap
+          table.bookings-table
+            thead
+              tr
+                th Vehicle
+                th Service
+                th Notes
+                th Requested
+                th Status
+            tbody#myBookingsBody
+        #myBookingsEmpty.dash-empty(style='display:none;') You haven&apos;t booked a service yet.
+footer.footer
+  .container.footer-grid
+    .footer-brand
+      a.logo(href='index.html')
+        img.logo-icon-img(src='images/oyera-logo.jpg' alt='Oyera Auto Service Bay Ltd logo')
+        span.logo-text
+          | Oyera 
+          strong Auto Service Bay
+      p
+        | Oyera Auto Service Bay Ltd (OAS Bay) &mdash; service and parts for heavy, small, and commercial vehicles.
+  .footer-bottom.container
+    p &copy; 2026 Oyera Auto Service Bay Ltd (OAS Bay). All rights reserved.
+script(src='js/main.js')
+script(src='js/auth.js')
+script(src='js/bookings.js')
+script(src='js/dashboard-customer.js')

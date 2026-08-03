@@ -39,7 +39,13 @@ app.use((req, res, next) => {
 next();
 });
 
-//5.routes
+// //making a login user name available for all pug templates
+// app.use((req,res,next)=>{
+//     res.locals.users = req.session.userId ?{fullName: req.session.userName, role:req.session.userRole}:null;
+//     next ()
+// })
+
+//5.routes using imported routes
 //structure of a route
 //app.METHOD(Path2D,HANDLER)
 app.use("/inventory",inventoryRoutes);
@@ -57,6 +63,10 @@ app.get("/dashboard", (req, res) => {
     res.sendFile(path.join(__dirname, "/views/html/dashboard.html"));
 });
 
+app.get("/inventory", (req, res) => {
+    res.sendFile(path.join(__dirname, "/views/html/inventory.html"));
+});
+
 app.get("/add-inventory", (req, res) => {
     res.sendFile(path.join(__dirname, "/views/html/addInventory.html"));
 });
@@ -65,9 +75,7 @@ app.post("/add-inventory", (req,res)=>{
    res.send('inventory added successfully');
  });
 
-// app.get("/inventory", (req, res) => {
-//     res.sendFile(path.join(__dirname, "/views/html/inventory.html"));
-// });
+
 
 // app.get("/signup", (req,res)=>{
 //     res.sendFile(__dirname + "/register.html")

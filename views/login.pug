@@ -1,0 +1,58 @@
+doctype html
+head
+  meta(charset='UTF-8')
+  meta(name='viewport' content='width=device-width, initial-scale=1.0')
+  title Login | Oyera Auto Service Bay Ltd (OAS Bay)
+  link(rel='preconnect' href='https://fonts.googleapis.com')
+  link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin='')
+  link(href='https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap' rel='stylesheet')
+  link(rel='stylesheet' href='css/styles.css')
+header#header.header
+  nav.nav.container
+    a.logo(href='index.html')
+      img.logo-icon-img(src='images/oyera-logo.jpg' alt='Oyera Auto Service Bay Ltd logo')
+      span.logo-text
+        | Oyera 
+        strong Auto Service Bay
+    button#navToggle.nav-toggle(aria-label='Toggle menu' aria-expanded='false')
+      span
+      span
+      span
+    ul#navLinks.nav-links
+      li
+        a(href='index.html#home') Home
+      li
+        a(href='index.html#services') Services
+      li
+        a(href='index.html#pricing') Pricing
+      li#authNavSlot
+main
+  .auth-page
+    .auth-card
+      span.section-tag Welcome Back
+      h1 Log In
+      p.auth-sub Technicians, admins, and customers all sign in here.
+      #loginError.auth-error
+      form#loginForm(action='/login' method='post')
+        label
+          span Email
+          input#loginEmail(name='loginEmail' type='email' required='' placeholder='you@email.com')
+        label
+          span Password
+          input#loginPassword(name='loginPassword' type='password' required='' placeholder='••••••••')
+        button.btn.btn-primary.btn-full(type='submit') Log In
+      .auth-demo-box
+        strong staff accounts
+        |  (no need to register these):
+        br
+        |           Admin &mdash; admin@oasbay.com / admin123
+        br
+        |           Technician &mdash; tech@oasbay.com / tech123
+        br
+        |           Or register a new customer account below.
+      p.auth-switch
+        | Don&apos;t have an account? 
+        a(href='register.html') Sign up as a customer
+script(src='js/main.js')
+script(src='js/auth.js')
+script(src='js/login.js')
