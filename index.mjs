@@ -1,27 +1,43 @@
 //1.dependencies
-const express = require('express');
-const path =require("path");
-require('dotenv').config();
-const mongoose = require('mongoose')
+import express from 'express'
+import path from 'path'
+import mongoose from 'mongoose';
+//import session from 'express-session'
+//import flash from 'connect-flash'
+import { fileURLToPath } from 'url';
+// const express = require('express');
+// const path =require("path");
+// const mongoose = require('mongoose')
 
+//importing DB connection
+import connectDB from './db.mjs'
+
+//require('dotenv').config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename)
 
 //importing routes
-const inventoryRoutes = require("./routes/inventoryRoutes")
-const authRoutes = require('./routes/authRoutes');
+import inventoryRoutes from './routes/inventoryRoutes.mjs';
+//import authRoutes from './routes/authRoutes.mjs';
+//const inventoryRoutes = require("./routes/inventoryRoutes.mjs")
+//const authRoutes = require('./routes/authRoutes.mjs');
 
 //2.instantiations
 const app = express();
 
 //3.configarations
 //DB configarations
-mongoose.connect(process.env.DATABASE,{})
-mongoose.connection
-.once('open',() =>{
-    console.log('connected to monogodb successfully..');
-})
-.on('error',(err)=>{
-    console.error('mongo DB connection error: ',err);
-})
+// mongoose.connect(process.env.DATABASE,{})
+// mongoose.connection
+// .once('open',() =>{
+//     console.log('connected to monogodb successfully..');
+// })
+// .on('error',(err)=>{
+//     console.error('mongo DB connection error: ',err);
+// })
+
+connectDB();
 
 //set views engine to pug
 app.set("view engine", "pug");//specify the view engine
@@ -38,8 +54,7 @@ app.use((req, res, next) => {
    console.log("A new request received at " + Date.now());
 next();
 });
-
-// //making a login user name available for all pug templates
+//making a login user name available for all 
 // app.use((req,res,next)=>{
 //     res.locals.users = req.session.userId ?{fullName: req.session.userName, role:req.session.userRole}:null;
 //     next ()
@@ -49,7 +64,7 @@ next();
 //structure of a route
 //app.METHOD(Path2D,HANDLER)
 app.use("/inventory",inventoryRoutes);
-app.use('/', authRoutes);
+//app.use('/', authRoutes);
 
 //serving html files
 // app.get("/", (req,res)=>{
@@ -74,8 +89,6 @@ app.post("/add-inventory", (req,res)=>{
    console.log(req.body); 
    res.send('inventory added successfully');
  });
-
-
 
 // app.get("/signup", (req,res)=>{
 //     res.sendFile(__dirname + "/register.html")
